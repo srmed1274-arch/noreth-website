@@ -194,6 +194,131 @@
     <option>ميسان</option>
   </select>
     </section>
+    
+<section class="service">
+  <h2>🏙️ اختر مدينتك</h2>
+  <select id="city" disabled>
+    <option value="">اختر المحافظة أولاً</option>
+  </select>
+</section>
+
+<script>
+const cities = {
+  "Baghdad": [
+    ["بغداد","Baghdad"],
+    ["أبو غريب","Abu Ghraib"],
+    ["التاجي","Taji"],
+    ["المحمودية","Mahmudiyah"]
+  ],
+  "Nineveh": [
+    ["الموصل","Mosul"],
+    ["تلعفر","Tal Afar"],
+    ["سنجار","Sinjar"],
+    ["الحمدانية","Hamdaniya"]
+  ],
+  "Basra": [
+    ["البصرة","Basra"],
+    ["الزبير","Zubair"],
+    ["القرنة","Qurna"],
+    ["الفاو","Fao"]
+  ],
+  "Erbil": [
+    ["أربيل","Erbil"],
+    ["سوران","Soran"],
+    ["شقلاوة","Shaqlawa"]
+  ],
+  "Sulaymaniyah": [
+    ["السليمانية","Sulaymaniyah"],
+    ["حلبجة","Halabja"],
+    ["رانية","Ranya"]
+  ],
+  "Duhok": [
+    ["دهوك","Duhok"],
+    ["زاخو","Zakho"],
+    ["العمادية","Amedi"]
+  ],
+  "Kirkuk": [
+    ["كركوك","Kirkuk"],
+    ["الحويجة","Hawija"],
+    ["الدبس","Dibis"]
+  ],
+  "Salah ad Din": [
+    ["تكريت","Tikrit"],
+    ["طوز خورماتو","Tuz Khurmatu"],
+    ["سامراء","Samarra"],
+    ["بيجي","Baiji"],
+    ["الدور","Al-Dour"]
+  ],
+  "Diyala": [
+    ["بعقوبة","Baqubah"],
+    ["المقدادية","Muqdadiyah"],
+    ["خانقين","Khanaqin"]
+  ],
+  "Anbar": [
+    ["الرمادي","Ramadi"],
+    ["الفلوجة","Fallujah"],
+    ["هيت","Hit"],
+    ["حديثة","Haditha"]
+  ],
+  "Babil": [
+    ["الحلة","Hillah"],
+    ["المسيب","Musayyib"],
+    ["المحاويل","Mahawil"]
+  ],
+  "Karbala": [
+    ["كربلاء","Karbala"],
+    ["الهندية","Hindiyah"]
+  ],
+  "Najaf": [
+    ["النجف","Najaf"],
+    ["الكوفة","Kufa"],
+    ["المناذرة","Manathira"]
+  ],
+  "Wasit": [
+    ["الكوت","Kut"],
+    ["النعمانية","Numaniyah"],
+    ["الحي","Al-Hayy"]
+  ],
+  "Qadisiyyah": [
+    ["الديوانية","Diwaniyah"],
+    ["عفك","Afak"],
+    ["الشامية","Shamiya"]
+  ],
+  "Muthanna": [
+    ["السماوة","Samawah"],
+    ["الرميثة","Rumaitha"]
+  ],
+  "Dhi Qar": [
+    ["الناصرية","Nasiriyah"],
+    ["الشطرة","Shatra"],
+    ["سوق الشيوخ","Suq Al-Shuyukh"]
+  ],
+  "Maysan": [
+    ["العمارة","Amarah"],
+    ["المجر الكبير","Majar Al-Kabir"],
+    ["الكحلاء","Kahla"]
+  ]
+};
+
+const governorate = document.getElementById("governorate");
+const city = document.getElementById("city");
+
+governorate.addEventListener("change", function() {
+  city.innerHTML = '<option value="">اختر المدينة</option>';
+
+  const selectedCities = cities[this.value] || [];
+
+  selectedCities.forEach(function(item) {
+    const option = document.createElement("option");
+    option.value = item[1];
+    option.textContent = item[0];
+    city.appendChild(option);
+  });
+
+  city.disabled = selectedCities.length === 0;
+});
+      </script>
+    
 
     <section class="services">
       <div class="service">
