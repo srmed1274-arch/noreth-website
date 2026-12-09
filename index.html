@@ -531,6 +531,7 @@ searchInput.addEventListener("input", function() {
 
 
 
+
 async function searchPlaces(query) {
 
   if (searchController) {
@@ -538,50 +539,92 @@ async function searchPlaces(query) {
   }
 
   searchController = new AbortController();
-  searchResults.textContent = "جارٍ البحث...";
+
+  searchResults.textContent = "جارٍ البحث عن الأماكن...";
 
   try {
+
     const url =
-      "https://photon.komoot.io/api?q=" +
-      encodeURIComponent(query) +
-      "&countrycode=IQ&limit=20&lang=default";
+      "https://photon.komoot.io/api/?" +
+      "q=" + encodeURIComponent(query) +
+      "&countrycode=IQ" +
+      "&lang=ar" +
+      "&limit=20" +
+      "&layer=city" +
+      "&layer=district" +
+      "&layer=locality" +
+      "&layer=county" +
+      "&layer=state";
 
     const response = await fetch(url, {
       signal: searchController.signal
     });
 
-    if (!response.ok) throw new Error("Search failed");
+    if (!response.ok) {
+      throw new Error("Search failed");
+    }
 
     const data = await response.json();
 
+    function normalize(value) {
+      return (value || "")
+        .normalize("NFKC")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .trim()
+        .toLowerCase();
+    }
+
+    const searchTerm = normalize(query);
+
+    const priorities = {
+      city: 1,
+      locality: 2,
+      district: 3,
+      county: 4,
+      state: 5
+    };
+
     const results = (data.features || [])
       .filter(function(feature) {
-        return feature.properties.countrycode === "IQ";
+
+        const p = feature.properties || {};
+
+        return p.countrycode === "IQ" &&
+          Object.prototype.hasOwnProperty.call(
+            priorities,
+            p.type
+          );
+
       })
       .sort(function(a, b) {
 
-        const q = query.trim().toLowerCase();
+        const pA = a.properties;
+        const pB = b.properties;
 
-        const nameA = (a.properties.name || "").toLowerCase();
-        const nameB = (b.properties.name || "").toLowerCase();
+        const nameA = normalize(pA.name);
+        const nameB = normalize(pB.name);
 
-        const exactA = nameA === q ? 0 : 1;
-        const exactB = nameB === q ? 0 : 1;
+        const exactA = nameA === searchTerm ? 0 : 1;
+        const exactB = nameB === searchTerm ? 0 : 1;
 
-        if (exactA !== exactB) return exactA - exactB;
+        if (exactA !== exactB) {
+          return exactA - exactB;
+        }
 
-        const cityTypes = ["city", "town", "village"];
+        const priorityA = priorities[pA.type] || 99;
+        const priorityB = priorities[pB.type] || 99;
 
-        const typeA = cityTypes.includes(a.properties.type) ? 0 : 1;
-        const typeB = cityTypes.includes(b.properties.type) ? 0 : 1;
+        return priorityA - priorityB;
 
-        return typeA - typeB;
       });
 
     searchResults.innerHTML = "";
 
-    if (!results.length) {
-      searchResults.textContent = "لم نعثر على نتائج.";
+    if (results.length === 0) {
+      searchResults.textContent =
+        "لم نعثر على مدينة أو منطقة بهذا الاسم في العراق.";
       return;
     }
 
@@ -595,16 +638,19 @@ async function searchPlaces(query) {
       const details = [
         name,
         p.district,
+        p.county,
         p.state
       ].filter(Boolean);
 
       const label = [...new Set(details)].join(" - ");
 
       const button = document.createElement("button");
+
       button.type = "button";
       button.textContent = "📍 " + label;
 
       button.addEventListener("click", function() {
+
         searchResults.innerHTML = "";
         searchInput.value = "";
 
@@ -613,19 +659,25 @@ async function searchPlaces(query) {
           lon: coordinates[0],
           lat: coordinates[1]
         });
+
       });
 
       searchResults.appendChild(button);
+
     });
 
   } catch (error) {
 
     if (error.name === "AbortError") return;
 
-    searchResults.textContent = "تعذر البحث حالياً.";
-    console.error(error);
+    searchResults.textContent =
+      "تعذر البحث حالياً. حاول مجدداً.";
+
+    console.error("NORETH Search:", error);
+
   }
-}
+      }
+          
   
 // تنسيق التاريخ حسب المنطقة الزمنية
 
