@@ -530,6 +530,7 @@ searchInput.addEventListener("input", function() {
 });
 
 
+
 async function searchPlaces(query) {
 
   if (searchController) {
@@ -537,60 +538,73 @@ async function searchPlaces(query) {
   }
 
   searchController = new AbortController();
-
   searchResults.textContent = "جارٍ البحث...";
 
   try {
-
     const url =
       "https://photon.komoot.io/api?q=" +
       encodeURIComponent(query) +
-      "&countrycode=IQ&limit=10&lang=default";
+      "&countrycode=IQ&limit=20&lang=default";
 
     const response = await fetch(url, {
       signal: searchController.signal
     });
 
-    if (!response.ok) {
-      throw new Error("Search service unavailable");
-    }
+    if (!response.ok) throw new Error("Search failed");
 
     const data = await response.json();
 
-    const results = (data.features || []).filter(function(feature) {
-      return feature.properties.countrycode === "IQ";
-    });
+    const results = (data.features || [])
+      .filter(function(feature) {
+        return feature.properties.countrycode === "IQ";
+      })
+      .sort(function(a, b) {
+
+        const q = query.trim().toLowerCase();
+
+        const nameA = (a.properties.name || "").toLowerCase();
+        const nameB = (b.properties.name || "").toLowerCase();
+
+        const exactA = nameA === q ? 0 : 1;
+        const exactB = nameB === q ? 0 : 1;
+
+        if (exactA !== exactB) return exactA - exactB;
+
+        const cityTypes = ["city", "town", "village"];
+
+        const typeA = cityTypes.includes(a.properties.type) ? 0 : 1;
+        const typeB = cityTypes.includes(b.properties.type) ? 0 : 1;
+
+        return typeA - typeB;
+      });
 
     searchResults.innerHTML = "";
 
-    if (results.length === 0) {
-      searchResults.textContent =
-        "لم نعثر على نتائج. جرّب اسماً آخر.";
+    if (!results.length) {
+      searchResults.textContent = "لم نعثر على نتائج.";
       return;
     }
 
     results.forEach(function(feature) {
 
-      const properties = feature.properties;
+      const p = feature.properties;
       const coordinates = feature.geometry.coordinates;
 
-      const name = properties.name || "مكان غير معروف";
+      const name = p.name || "مكان غير معروف";
 
       const details = [
         name,
-        properties.district,
-        properties.state
+        p.district,
+        p.state
       ].filter(Boolean);
 
       const label = [...new Set(details)].join(" - ");
 
       const button = document.createElement("button");
-
       button.type = "button";
       button.textContent = "📍 " + label;
 
       button.addEventListener("click", function() {
-
         searchResults.innerHTML = "";
         searchInput.value = "";
 
@@ -599,25 +613,20 @@ async function searchPlaces(query) {
           lon: coordinates[0],
           lat: coordinates[1]
         });
-
       });
 
       searchResults.appendChild(button);
-
     });
 
   } catch (error) {
 
     if (error.name === "AbortError") return;
 
-    searchResults.textContent =
-      "خدمة البحث لا تستجيب حالياً. حاول مجدداً لاحقاً.";
-
-    console.error("NORETH Search:", error);
-
+    searchResults.textContent = "تعذر البحث حالياً.";
+    console.error(error);
   }
-    }
-      
+}
+  
 // تنسيق التاريخ حسب المنطقة الزمنية
 
 function getDateString(offset, zone) {
