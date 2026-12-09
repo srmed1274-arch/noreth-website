@@ -529,6 +529,7 @@ searchInput.addEventListener("input", function() {
 
 });
 
+
 async function searchPlaces(query) {
 
   if (searchController) {
@@ -542,29 +543,29 @@ async function searchPlaces(query) {
   try {
 
     const url =
-      "https://photon.komoot.io/api/?q=" +
-      encodeURIComponent(query + " العراق") +
-      "&limit=12&lang=ar";
+      "https://photon.komoot.io/api?q=" +
+      encodeURIComponent(query) +
+      "&countrycode=IQ&limit=10&lang=default";
 
     const response = await fetch(url, {
       signal: searchController.signal
     });
 
     if (!response.ok) {
-      throw new Error("Search failed");
+      throw new Error("Search service unavailable");
     }
 
     const data = await response.json();
 
-    const results = data.features.filter(function(feature) {
-      return isIraq(feature.properties);
+    const results = (data.features || []).filter(function(feature) {
+      return feature.properties.countrycode === "IQ";
     });
 
     searchResults.innerHTML = "";
 
     if (results.length === 0) {
       searchResults.textContent =
-        "لم نعثر على نتائج عراقية. جرّب كتابة الاسم بطريقة أخرى.";
+        "لم نعثر على نتائج. جرّب اسماً آخر.";
       return;
     }
 
@@ -573,7 +574,7 @@ async function searchPlaces(query) {
       const properties = feature.properties;
       const coordinates = feature.geometry.coordinates;
 
-      const name = placeName(properties);
+      const name = properties.name || "مكان غير معروف";
 
       const details = [
         name,
@@ -610,11 +611,13 @@ async function searchPlaces(query) {
     if (error.name === "AbortError") return;
 
     searchResults.textContent =
-      "تعذر الاتصال بخدمة البحث. تحقق من الإنترنت وحاول مجدداً.";
+      "خدمة البحث لا تستجيب حالياً. حاول مجدداً لاحقاً.";
+
+    console.error("NORETH Search:", error);
 
   }
-}
-
+    }
+      
 // تنسيق التاريخ حسب المنطقة الزمنية
 
 function getDateString(offset, zone) {
