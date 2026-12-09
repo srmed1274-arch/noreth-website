@@ -4,255 +4,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071d18">
-<title>NORETH | Islamic Platform</title>
+<meta name="theme-color" content="#071b16">
+<title>NORETH | المنصة الإسلامية</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg: #071b16;
+  --panel: #102820;
+  --gold: #d9b76b;
+  --text: #f5f0df;
+  --muted: #b7c4bb;
+  --line: #294438;
 }
-
+* { box-sizing: border-box; }
 body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
   font-family: Tahoma, Arial, sans-serif;
-  background: #071d18;
-  color: #f5f1e6;
-  min-height: 100vh;
 }
-
 header {
-  padding: 24px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #ffffff18;
+  text-align: center;
+  padding: 30px 15px 20px;
+  border-bottom: 1px solid var(--line);
 }
-
 .logo {
-  color: #d5bd80;
-  font-size: 27px;
+  color: var(--gold);
+  font-size: 30px;
+  letter-spacing: 5px;
   font-weight: bold;
-  letter-spacing: 3px;
 }
-
-header span {
-  color: #b9b6a9;
-  font-size: 12px;
-}
-
+header p { color: var(--muted); margin-bottom: 0; }
 main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 35px 20px;
+  width: min(950px, 92%);
+  margin: 25px auto;
 }
-
-.welcome {
-  text-align: center;
-  padding: 40px 10px;
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 20px;
+  margin-bottom: 18px;
 }
-
-.welcome small {
-  color: #d5bd80;
-  letter-spacing: 2px;
+h2 {
+  color: var(--gold);
+  font-size: 19px;
+  margin-top: 0;
 }
-
-h1 {
-  font-size: 36px;
-  margin: 20px 0;
+#location-status, .muted {
+  color: var(--muted);
+  line-height: 1.8;
 }
-
-.welcome p {
-  color: #b9c6bd;
-  line-height: 2;
-}
-
-.prayer {
-  margin-top: 25px;
-  padding: 30px 20px;
-  border: 1px solid #bda66b55;
-  border-radius: 18px;
-  text-align: center;
-  background: linear-gradient(135deg,#12382d,#0b261f);
-}
-
-.prayer h2 {
-  color: #d5bd80;
-  font-size: 21px;
-}
-
-.prayer h3 {
-  font-size: 27px;
-  margin: 20px;
-}
-
-#countdown {
-  color: #d5bd80;
-  font-size: 32px;
-  font-weight: bold;
-  direction: ltr;
-  margin: 15px 0;
-}
-
-#prayer-status {
-  color: #b9c6bd;
-  line-height: 2;
-}
-
-.prayer-times {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
-  gap: 10px;
-  margin-top: 25px;
-}
-
-.prayer-item {
-  padding: 15px 8px;
-  background: #ffffff0b;
-  border: 1px solid #ffffff15;
-  border-radius: 10px;
-}
-
-.prayer-item strong {
-  display: block;
-  color: #d5bd80;
-  margin-bottom: 10px;
-}
-
-.prayer-item span {
-  font-size: 15px;
-  direction: ltr;
-  display: block;
-}
-
-.location-card {
-  background: #102b23;
-  border: 1px solid #d5bd8055;
-  border-radius: 16px;
-  padding: 30px 20px;
-  margin-top: 25px;
-  text-align: center;
-}
-
-.location-card h2 {
-  color: #d5bd80;
-  margin-bottom: 15px;
-}
-
-#location-status {
-  color: #b9c6bd;
-  line-height: 2;
-  font-size: 14px;
-}
-
-#location-search {
-  width: 100%;
-  max-width: 500px;
-  padding: 16px;
-  margin: 22px auto 12px;
-  display: block;
-  border: 1px solid #d5bd80;
-  border-radius: 10px;
-  background: #071d18;
-  color: white;
-  font-size: 15px;
-  outline: none;
-  font-family: inherit;
-}
-
-#location-search:focus {
-  border-color: #f2d994;
-  box-shadow: 0 0 0 2px #d5bd8025;
-}
-
-#search-results {
-  max-width: 500px;
-  margin: auto;
-}
-
-#search-results button {
-  display: block;
+input {
   width: 100%;
   padding: 14px;
-  margin: 7px 0;
-  background: #071d18;
-  color: #f5f1e6;
-  border: 1px solid #ffffff25;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #071b16;
+  color: white;
+  font-size: 16px;
+  margin-top: 10px;
+}
+button {
+  background: #d9b76b;
+  color: #102219;
+  border: 0;
   border-radius: 9px;
-  text-align: right;
-  font-size: 14px;
-  font-family: inherit;
+  padding: 11px 15px;
+  margin: 5px 0;
+  font-weight: bold;
   cursor: pointer;
-  line-height: 1.8;
 }
-
-#search-results button:hover {
-  border-color: #d5bd80;
+.result {
+  display: block;
+  width: 100%;
+  text-align: right;
+  background: #17382c;
+  color: white;
+  border: 1px solid var(--line);
+  margin-top: 8px;
 }
-
-#selected-location {
-  color: #d5bd80;
-  margin-top: 15px;
-  font-size: 14px;
-  line-height: 2;
-}
-
-.services {
+.prayer-grid, .services {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 18px;
-  margin-top: 35px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
-
-.service {
-  background: #102b23;
-  padding: 28px 20px;
-  border: 1px solid #ffffff15;
-  border-radius: 14px;
+.prayer {
+  background: #0a211a;
+  padding: 15px;
+  border-radius: 11px;
   text-align: center;
-  transition: .3s;
 }
-
-.service:hover {
-  transform: translateY(-5px);
-  border-color: #d5bd80;
+.prayer strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 8px;
 }
-
-.service .symbol {
-  font-size: 32px;
-  margin-bottom: 15px;
+.prayer span { font-size: 19px; }
+.big-time {
+  font-size: 27px;
+  color: var(--gold);
+  direction: ltr;
+  text-align: center;
+  margin: 12px 0;
 }
-
-.service h3 {
-  color: #e2cc94;
-  margin-bottom: 10px;
+.service {
+  text-decoration: none;
+  color: var(--text);
+  background: #0a211a;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 10px;
+  text-align: center;
 }
-
-.service p {
-  color: #aebbb3;
-  font-size: 13px;
-  line-height: 1.8;
+.service span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 8px;
 }
-
+#search-results { margin-top: 10px; }
 footer {
   text-align: center;
-  padding: 35px 15px;
-  color: #899b90;
-  font-size: 12px;
+  color: var(--muted);
+  padding: 25px;
+  font-size: 13px;
 }
-
-@media(max-width:500px) {
-  h1 {
-    font-size: 29px;
-  }
-
-  .prayer h3 {
-    font-size: 23px;
-  }
-
-  #countdown {
-    font-size: 27px;
-  }
+@media (max-width: 500px) {
+  .prayer-grid, .services { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
@@ -261,131 +139,90 @@ footer {
 
 <header>
   <div class="logo">NORETH</div>
-  <span>ISLAMIC PLATFORM</span>
+  <p>منصتك الإسلامية المتكاملة</p>
 </header>
 
 <main>
 
-<section class="welcome">
-  <small>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</small>
-  <h1>نورٌ يرافق يومك</h1>
-  <p>منصتك الإسلامية الشاملة للعبادة والذكر والطمأنينة.</p>
-</section>
+<section class="card">
+  <h2>📍 موقعك الحالي</h2>
+  <p id="location-status">جارٍ محاولة تحديد موقعك تلقائيًا...</p>
+  <p id="selected-location" class="muted"></p>
 
-<section class="prayer">
-  <h2>مواقيت الصلاة</h2>
-  <h3 id="next-prayer">الصلاة القادمة</h3>
-  <div id="countdown">--:--:--</div>
-
-  <p id="prayer-status">
-    ننتظر تحديد موقعك لعرض مواقيت الصلاة.
-  </p>
-
-  <div class="prayer-times">
-    <div class="prayer-item">
-      <strong>الفجر</strong>
-      <span id="fajr">--:--</span>
-    </div>
-    <div class="prayer-item">
-      <strong>الظهر</strong>
-      <span id="dhuhr">--:--</span>
-    </div>
-    <div class="prayer-item">
-      <strong>العصر</strong>
-      <span id="asr">--:--</span>
-    </div>
-    <div class="prayer-item">
-      <strong>المغرب</strong>
-      <span id="maghrib">--:--</span>
-    </div>
-    <div class="prayer-item">
-      <strong>العشاء</strong>
-      <span id="isha">--:--</span>
-    </div>
+  <div id="manual-location" hidden>
+    <p class="muted">ابحث عن مدينتك أو قضائك أو ناحيتك داخل العراق:</p>
+    <input id="location-search" type="search"
+      placeholder="مثال: بغداد، تكريت، طوزخورماتو">
+    <div id="search-results"></div>
   </div>
 </section>
 
-<section class="location-card">
-  <div class="symbol">📍</div>
-  <h2>موقعك الجغرافي</h2>
+<section class="card">
+  <h2>🕌 مواقيت الصلاة</h2>
+  <p id="prayer-status" class="muted">بانتظار تحديد الموقع...</p>
+  <p id="hijri-date" class="muted"></p>
 
-  <p id="location-status">
-    جارٍ محاولة تحديد موقعك...
-  </p>
+  <div id="next-prayer" class="muted">الصلاة القادمة: --</div>
+  <div id="countdown" class="big-time">--:--:--</div>
 
-  <input
-    type="search"
-    id="location-search"
-    placeholder="ابحث عن مدينة أو قضاء أو ناحية..."
-    autocomplete="off"
-  >
-
-  <div id="search-results"></div>
-  <p id="selected-location"></p>
+  <div class="prayer-grid">
+    <div class="prayer"><strong>الفجر</strong><span id="fajr">--:--</span></div>
+    <div class="prayer"><strong>الظهر</strong><span id="dhuhr">--:--</span></div>
+    <div class="prayer"><strong>العصر</strong><span id="asr">--:--</span></div>
+    <div class="prayer"><strong>المغرب</strong><span id="maghrib">--:--</span></div>
+    <div class="prayer"><strong>العشاء</strong><span id="isha">--:--</span></div>
+  </div>
 </section>
 
-<section class="services">
+<section class="card">
+  <h2>🧭 اتجاه القبلة</h2>
+  <p class="muted">اتجاه القبلة من موقعك الحالي بالنسبة للشمال.</p>
+  <div class="big-time" id="qibla-direction">--°</div>
+  <p class="muted" id="qibla-status">يظهر الاتجاه بعد تحديد موقعك.</p>
+</section>
 
-  <div class="service">
-    <div class="symbol">🕌</div>
-    <h3>مواقيت الصلاة</h3>
-    <p>تابع أوقات الصلوات الخمس.</p>
+<section class="card">
+  <h2>خدمات إسلامية</h2>
+  <div class="services">
+    <a class="service" href="https://quran.com" target="_blank" rel="noopener">
+      <span>📖</span>القرآن الكريم
+    </a>
+    <a class="service" href="https://hisnmuslim.com" target="_blank" rel="noopener">
+      <span>🤲</span>الأذكار
+    </a>
+    <a class="service" href="https://www.islamicfinder.org/islamic-calendar/" target="_blank" rel="noopener">
+      <span>🌙</span>التقويم الهجري
+    </a>
+    <a class="service" href="https://quran.com" target="_blank" rel="noopener">
+      <span>✨</span>تلاوة القرآن
+    </a>
   </div>
-
-  <div class="service">
-    <div class="symbol">🧭</div>
-    <h3>اتجاه القبلة</h3>
-    <p>اعرف اتجاه القبلة من موقعك.</p>
-  </div>
-
-  <div class="service">
-    <div class="symbol">📖</div>
-    <h3>القرآن الكريم</h3>
-    <p>اقرأ القرآن الكريم وتدبر آياته.</p>
-  </div>
-
-  <div class="service">
-    <div class="symbol">📿</div>
-    <h3>الأذكار</h3>
-    <p>أذكار الصباح والمساء وأذكار المسلم.</p>
-  </div>
-
-  <div class="service">
-    <div class="symbol">🌙</div>
-    <h3>التقويم الهجري</h3>
-    <p>تابع التاريخ الهجري والمناسبات الإسلامية.</p>
-  </div>
-
-  <div class="service">
-    <div class="symbol">✨</div>
-    <h3>المزيد من الخدمات</h3>
-    <p>خدمات إسلامية جديدة قريباً.</p>
-  </div>
-
 </section>
 
 </main>
 
 <footer>
-  NORETH © 2026 — Islamic Platform
+  NORETH Islamic Platform © 2026
 </footer>
 
 <script>
 "use strict";
 
-const searchInput = document.getElementById("location-search");
-const searchResults = document.getElementById("search-results");
-const locationStatus = document.getElementById("location-status");
-const selectedLocation = document.getElementById("selected-location");
+const $ = id => document.getElementById(id);
+
+const statusBox = $("location-status");
+const selectedBox = $("selected-location");
+const manualBox = $("manual-location");
+const searchInput = $("location-search");
+const searchResults = $("search-results");
 
 let currentLocation = null;
-let todayTimings = null;
-let tomorrowTimings = null;
-let timezone = "Asia/Baghdad";
-
+let countdownTimer = null;
 let searchTimer = null;
 let searchController = null;
-let countdownTimer = null;
+let todayTimings = null;
+let tomorrowTimings = null;
+let prayerTimezone = null;
 
 const prayerNames = {
   Fajr: "الفجر",
@@ -395,121 +232,78 @@ const prayerNames = {
   Isha: "العشاء"
 };
 
-// توحيد كتابة الأسماء العربية للمقارنة
-
-function normalizeArabic(value) {
-  return String(value || "")
-    .normalize("NFKC")
-    .replace(/[\u064B-\u065F\u0670]/g, "")
-    .replace(/\u0640/g, "")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
+function showManual(message) {
+  statusBox.textContent = message;
+  manualBox.hidden = false;
 }
 
-// حفظ الموقع
-
 function saveLocation(location) {
-
   currentLocation = location;
 
   try {
-    localStorage.setItem(
-      "noreth_location",
-      JSON.stringify(location)
-    );
+    localStorage.setItem("noreth_location", JSON.stringify(location));
   } catch (error) {
-    console.warn("تعذر حفظ الموقع", error);
+    console.warn("تعذر حفظ الموقع على الجهاز", error);
   }
 
-  selectedLocation.textContent =
-    "الموقع المحدد: " + location.name;
+  selectedBox.textContent = "الموقع المحدد: " + location.name;
+  statusBox.textContent = "تم تحديد الموقع بنجاح.";
+  manualBox.hidden = true;
 
-  locationStatus.textContent =
-    "تم تحديد موقعك بنجاح.";
-
-  loadPrayerTimes();
+  calculateQibla(location.lat, location.lon);
+  loadPrayerTimes(location.lat, location.lon);
 }
-
-// الحصول على اسم المكان
-
-function getPlaceName(properties) {
-
-  return properties.name ||
-    properties.city ||
-    properties.district ||
-    properties.county ||
-    "موقع محدد";
-}
-
-// تحديد الموقع تلقائياً
 
 function detectLocation() {
-
   if (!navigator.geolocation) {
-    locationStatus.textContent =
-      "متصفحك لا يدعم تحديد الموقع. ابحث عن مدينتك.";
+    showManual("متصفحك لا يدعم تحديد الموقع. ابحث عن مدينتك يدويًا.");
     return;
   }
 
-  locationStatus.textContent =
-    "جارٍ طلب إذن تحديد الموقع...";
+  statusBox.textContent = "يرجى السماح للمتصفح بالوصول إلى موقعك...";
 
   navigator.geolocation.getCurrentPosition(
-    async function(position) {
-
+    async position => {
       const lat = position.coords.latitude;
       const lon = position.coords.longitude;
 
-      locationStatus.textContent =
-        "تم تحديد الإحداثيات، جارٍ معرفة اسم المنطقة...";
+      statusBox.textContent = "تم تحديد إحداثياتك، جارٍ معرفة اسم منطقتك...";
+
+      let name = "موقعك الحالي";
 
       try {
-
-        const url =
-          "https://photon.komoot.io/reverse?" +
-          "lat=" + lat +
-          "&lon=" + lon +
-          "&lang=ar";
+        const url = "https://photon.komoot.io/reverse?lat=" +
+          encodeURIComponent(lat) + "&lon=" +
+          encodeURIComponent(lon) + "&lang=ar";
 
         const response = await fetch(url);
-
-        if (!response.ok) {
-          throw new Error("Reverse lookup failed");
+        if (response.ok) {
+          const data = await response.json();
+          const p = data.features?.[0]?.properties || {};
+          name = [p.name, p.district, p.city, p.state]
+            .filter(Boolean)
+            .filter((v, i, a) => a.indexOf(v) === i)
+            .join(" — ") || name;
         }
-
-        const data = await response.json();
-        const properties =
-          data.features?.[0]?.properties || {};
-
-        const name = getPlaceName(properties);
-
-        saveLocation({
-          name: name,
-          lat: lat,
-          lon: lon
-        });
-
       } catch (error) {
-
-        saveLocation({
-          name: "موقعي الحالي",
-          lat: lat,
-          lon: lon
-        });
-
+        console.warn("تعذر استخراج اسم المنطقة", error);
       }
+
+      saveLocation({ name, lat, lon });
     },
+    error => {
+      let message = "تعذر تحديد موقعك. ابحث عن مدينتك يدويًا.";
 
-    function() {
+      if (error.code === 1) {
+        message = "لم تسمح بالوصول إلى موقعك. استخدم البحث اليدوي.";
+      } else if (error.code === 2) {
+        message = "تعذر معرفة موقعك الحالي. استخدم البحث اليدوي.";
+      } else if (error.code === 3) {
+        message = "انتهت مهلة تحديد الموقع. استخدم البحث اليدوي.";
+      }
 
-      locationStatus.textContent =
-        "لم يتم تحديد الموقع. ابحث عن مدينتك يدوياً.";
-
+      showManual(message);
     },
-
     {
       enableHighAccuracy: true,
       timeout: 15000,
@@ -518,36 +312,31 @@ function detectLocation() {
   );
 }
 
-// البحث اليدوي عن الأماكن العراقية
+function normalizeArabic(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .trim()
+    .toLowerCase();
+}
 
-searchInput.addEventListener("input", function() {
-
+searchInput.addEventListener("input", () => {
   clearTimeout(searchTimer);
 
   const query = searchInput.value.trim();
-
-  if (searchController) {
-    searchController.abort();
-    searchController = null;
-  }
 
   if (query.length < 2) {
     searchResults.innerHTML = "";
     return;
   }
 
-  searchTimer = setTimeout(function() {
-    searchPlaces(query);
-  }, 700);
-
+  searchTimer = setTimeout(() => searchPlaces(query), 500);
 });
 
-
 async function searchPlaces(query) {
-
-  if (searchController) {
-    searchController.abort();
-  }
+  if (searchController) searchController.abort();
 
   const controller = new AbortController();
   searchController = controller;
@@ -555,100 +344,52 @@ async function searchPlaces(query) {
   searchResults.textContent = "جارٍ البحث...";
 
   try {
+    const url = "https://photon.komoot.io/api/?q=" +
+      encodeURIComponent(query) +
+      "&limit=30&lang=ar";
 
-    // نستخدم عنوان البحث السابق الذي كان يعمل
-    const url =
-      "https://photon.komoot.io/api/?" +
-      "q=" + encodeURIComponent(query) +
-      "&limit=20&lang=ar";
+    const response = await fetch(url, { signal: controller.signal });
 
-    const response = await fetch(url, {
-      signal: controller.signal
-    });
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
+    if (!response.ok) throw new Error("HTTP " + response.status);
 
     const data = await response.json();
 
     if (controller !== searchController) return;
 
-    function normalize(value) {
-      return String(value || "")
-        .normalize("NFKC")
-        .replace(/[\u064B-\u065F\u0670]/g, "")
-        .replace(/[أإآ]/g, "ا")
-        .replace(/ى/g, "ي")
-        .trim()
-        .toLowerCase();
-    }
-
-    const q = normalize(query);
-
-    // الاقتصار على المواقع الجغرافية والإدارية
-    const allowedTypes = [
-      "city",
-      "locality",
-      "district",
-      "county",
-      "state"
-    ];
+    const q = normalizeArabic(query);
+    const allowedTypes = ["city", "locality", "district", "county", "state"];
 
     const results = (data.features || [])
-      .filter(function(feature) {
-
+      .filter(feature => {
         const p = feature.properties || {};
-
-        return (
-          String(p.countrycode || "").toUpperCase() === "IQ" &&
+        return String(p.countrycode || "").toUpperCase() === "IQ" &&
           allowedTypes.includes(p.type) &&
-          Array.isArray(feature.geometry?.coordinates)
-        );
-
+          Array.isArray(feature.geometry?.coordinates);
       })
-      .sort(function(a, b) {
+      .sort((a, b) => {
+        const nameA = normalizeArabic(a.properties.name);
+        const nameB = normalizeArabic(b.properties.name);
 
-        const pA = a.properties;
-        const pB = b.properties;
+        const score = name =>
+          name === q ? 0 : name.startsWith(q) ? 1 : 2;
 
-        const nameA = normalize(pA.name);
-        const nameB = normalize(pB.name);
-
-        const exactA = nameA === q ? 0 : 1;
-        const exactB = nameB === q ? 0 : 1;
-
-        if (exactA !== exactB) {
-          return exactA - exactB;
-        }
-
-        const startsA = nameA.startsWith(q) ? 0 : 1;
-        const startsB = nameB.startsWith(q) ? 0 : 1;
-
-        if (startsA !== startsB) {
-          return startsA - startsB;
-        }
-
-        return 0;
+        return score(nameA) - score(nameB);
       });
 
     searchResults.innerHTML = "";
 
     if (!results.length) {
       searchResults.textContent =
-        "لم نعثر على مدينة أو منطقة إدارية بهذا الاسم.";
+        "لم نعثر على مدينة أو منطقة إدارية بهذا الاسم. جرّب كتابة الاسم بطريقة أخرى.";
       return;
     }
 
-    results.forEach(function(feature) {
-
+    results.forEach(feature => {
       const p = feature.properties;
       const coordinates = feature.geometry.coordinates;
 
-      const name = p.name || "مكان غير معروف";
-
       const details = [
-        name,
+        p.name,
         p.district,
         p.county,
         p.state
@@ -657,12 +398,11 @@ async function searchPlaces(query) {
       const label = [...new Set(details)].join(" — ");
 
       const button = document.createElement("button");
-
       button.type = "button";
+      button.className = "result";
       button.textContent = "📍 " + label;
 
-      button.addEventListener("click", function() {
-
+      button.addEventListener("click", () => {
         searchResults.innerHTML = "";
         searchInput.value = "";
 
@@ -671,425 +411,201 @@ async function searchPlaces(query) {
           lon: coordinates[0],
           lat: coordinates[1]
         });
-
       });
 
       searchResults.appendChild(button);
-
     });
 
   } catch (error) {
-
     if (error.name === "AbortError") return;
 
     searchResults.textContent =
-      "تعذر الاتصال. رمز الخطأ: " + error.message;
-
-    console.error("NORETH:", error);
-
+      "تعذر الاتصال بخدمة البحث. حاول مجددًا بعد قليل.";
+    console.error("NORETH search:", error);
   }
-                    }
-  
-    // نطلب الأماكن الإدارية والجغرافية فقط
-    // ولا نطلب المحلات أو المولات أو المباني التجارية
+}
 
-    [
-      "city",
-      "locality",
-      "district",
-      "county",
-      "state"
-    ].forEach(function(layer) {
-      params.append("layer", layer);
-    });
+async function loadPrayerTimes(lat, lon) {
+  $("prayer-status").textContent = "جارٍ تحميل مواقيت الصلاة...";
 
-    const url =
-      "https://photon.komoot.io/api/?" +
-      params.toString();
+  try {
+    const date = new Date();
+    const dateString =
+      String(date.getDate()).padStart(2, "0") + "-" +
+      String(date.getMonth() + 1).padStart(2, "0") + "-" +
+      date.getFullYear();
 
-    const response = await fetch(url, {
-      signal: controller.signal
-    });
+    const url = "https://api.aladhan.com/v1/timings/" +
+      dateString + "?latitude=" + encodeURIComponent(lat) +
+      "&longitude=" + encodeURIComponent(lon) +
+      "&method=3";
 
-    if (!response.ok) {
-      throw new Error("Search service error");
-    }
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("HTTP " + response.status);
 
     const data = await response.json();
 
-    if (controller !== searchController) return;
-
-    const results = (data.features || [])
-      .filter(function(feature) {
-
-        const p = feature.properties || {};
-        const coordinates = feature.geometry?.coordinates;
-
-        return (
-          String(p.countrycode || "").toUpperCase() === "IQ" &&
-          Array.isArray(coordinates) &&
-          coordinates.length === 2 &&
-          Number.isFinite(coordinates[0]) &&
-          Number.isFinite(coordinates[1])
-        );
-
-      })
-      .sort(function(a, b) {
-
-        const pA = a.properties || {};
-        const pB = b.properties || {};
-
-        const q = normalizeArabic(query);
-
-        const nameA = normalizeArabic(pA.name);
-        const nameB = normalizeArabic(pB.name);
-
-        // الاسم المطابق تماماً أولاً
-
-        const exactA = nameA === q ? 0 : 1;
-        const exactB = nameB === q ? 0 : 1;
-
-        if (exactA !== exactB) {
-          return exactA - exactB;
-        }
-
-        // ثم الاسم الذي يبدأ بعبارة البحث
-
-        const startsA = nameA.startsWith(q) ? 0 : 1;
-        const startsB = nameB.startsWith(q) ? 0 : 1;
-
-        if (startsA !== startsB) {
-          return startsA - startsB;
-        }
-
-        // ترتيب المدن قبل المناطق الإدارية الأخرى
-
-        const priorities = {
-          city: 1,
-          locality: 2,
-          district: 3,
-          county: 4,
-          state: 5
-        };
-
-        const rankA = priorities[pA.type] || 99;
-        const rankB = priorities[pB.type] || 99;
-
-        return rankA - rankB;
-
-      });
-
-    searchResults.innerHTML = "";
-
-    if (results.length === 0) {
-      searchResults.textContent =
-        "لم نعثر على مدينة أو منطقة بهذا الاسم في العراق.";
-      return;
+    if (data.code !== 200 || !data.data) {
+      throw new Error("بيانات المواقيت غير متاحة");
     }
 
-    results.forEach(function(feature) {
+    todayTimings = data.data.timings;
+    prayerTimezone = data.data.meta.timezone;
 
-      const p = feature.properties;
-      const coordinates = feature.geometry.coordinates;
+    const prayers = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
 
-      const name = getPlaceName(p);
-
-      const details = [
-        name,
-        p.district,
-        p.county,
-        p.state
-      ].filter(Boolean);
-
-      const label = [...new Set(details)].join(" — ");
-
-      const button = document.createElement("button");
-
-      button.type = "button";
-      button.textContent = "📍 " + label;
-
-      button.addEventListener("click", function() {
-
-        searchResults.innerHTML = "";
-        searchInput.value = "";
-
-        saveLocation({
-          name: label,
-          lon: coordinates[0],
-          lat: coordinates[1]
-        });
-
-      });
-
-      searchResults.appendChild(button);
-
+    prayers.forEach(key => {
+      $(key.toLowerCase()).textContent = cleanTime(todayTimings[key]);
     });
 
+    const hijri = data.data.date.hijri;
+    $("hijri-date").textContent =
+      "التاريخ الهجري: " + hijri.day + " " +
+      hijri.month.ar + " " + hijri.year + " هـ";
+
+    await loadTomorrowTimes(lat, lon);
+    updateCountdown();
+
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownTimer = setInterval(updateCountdown, 1000);
+
+    $("prayer-status").textContent = "مواقيت الصلاة حسب موقعك.";
+
   } catch (error) {
-
-    if (error.name === "AbortError") return;
-
-    searchResults.textContent =
-      "تعذر الاتصال بخدمة البحث. حاول مجدداً.";
-
-    console.error("NORETH Search:", error);
-
+    $("prayer-status").textContent =
+      "تعذر تحميل مواقيت الصلاة. تحقق من اتصال الإنترنت.";
+    console.error("NORETH prayer times:", error);
   }
-}
-
-// استخراج التاريخ حسب المنطقة الزمنية
-
-function getDateString(offset, zone) {
-
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: zone,
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric"
-  }).formatToParts(new Date());
-
-  const values = {};
-
-  parts.forEach(function(part) {
-    values[part.type] = part.value;
-  });
-
-  const date = new Date(Date.UTC(
-    Number(values.year),
-    Number(values.month) - 1,
-    Number(values.day) + offset
-  ));
-
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const year = date.getUTCFullYear();
-
-  return day + "-" + month + "-" + year;
-}
-
-// جلب مواقيت الصلاة
-
-async function getTimings(date) {
-
-  const url =
-    "https://api.aladhan.com/v1/timings/" +
-    date +
-    "?latitude=" + currentLocation.lat +
-    "&longitude=" + currentLocation.lon +
-    "&method=3&school=0";
-
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error("Prayer service unavailable");
-  }
-
-  const result = await response.json();
-
-  if (result.code !== 200 || !result.data) {
-    throw new Error("Prayer data unavailable");
-  }
-
-  return result.data;
 }
 
 function cleanTime(value) {
-  return String(value || "").substring(0, 5);
+  return String(value || "--:--").split(" ")[0];
 }
 
-async function loadPrayerTimes() {
+async function loadTomorrowTimes(lat, lon) {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
 
-  if (!currentLocation) return;
+  const dateString =
+    String(tomorrow.getDate()).padStart(2, "0") + "-" +
+    String(tomorrow.getMonth() + 1).padStart(2, "0") + "-" +
+    tomorrow.getFullYear();
 
-  document.getElementById("prayer-status").textContent =
-    "جارٍ تحميل مواقيت الصلاة...";
+  const url = "https://api.aladhan.com/v1/timings/" +
+    dateString + "?latitude=" + encodeURIComponent(lat) +
+    "&longitude=" + encodeURIComponent(lon) +
+    "&method=3";
 
   try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Tomorrow timings unavailable");
 
-    const today = await getTimings(
-      getDateString(0, timezone)
-    );
-
-    timezone = today.meta.timezone || timezone;
-
-    const tomorrow = await getTimings(
-      getDateString(1, timezone)
-    );
-
-    todayTimings = today.timings;
-    tomorrowTimings = tomorrow.timings;
-
-    document.getElementById("fajr").textContent =
-      cleanTime(todayTimings.Fajr);
-
-    document.getElementById("dhuhr").textContent =
-      cleanTime(todayTimings.Dhuhr);
-
-    document.getElementById("asr").textContent =
-      cleanTime(todayTimings.Asr);
-
-    document.getElementById("maghrib").textContent =
-      cleanTime(todayTimings.Maghrib);
-
-    document.getElementById("isha").textContent =
-      cleanTime(todayTimings.Isha);
-
-    document.getElementById("prayer-status").textContent =
-      "مواقيت الصلاة حسب الموقع المحدد.";
-
-    updateCountdown();
-
-    if (countdownTimer) {
-      clearInterval(countdownTimer);
+    const data = await response.json();
+    if (data.code === 200 && data.data) {
+      tomorrowTimings = data.data.timings;
     }
-
-    countdownTimer = setInterval(updateCountdown, 1000);
-
   } catch (error) {
-
-    document.getElementById("prayer-status").textContent =
-      "تعذر تحميل مواقيت الصلاة. تحقق من الإنترنت.";
-
-    console.error("NORETH Prayer:", error);
-
+    tomorrowTimings = null;
+    console.warn(error);
   }
 }
 
-// حساب الوقت الحالي في المنطقة الزمنية
+function getPrayerDate(date, time) {
+  const parts = cleanTime(time).split(":").map(Number);
 
-function getCurrentSeconds() {
+  if (parts.length < 2 || parts.some(Number.isNaN)) return null;
 
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: timezone,
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23"
-  }).formatToParts(new Date());
-
-  const values = {};
-
-  parts.forEach(function(part) {
-    values[part.type] = Number(part.value);
-  });
-
-  return values.hour * 3600 +
-    values.minute * 60 +
-    values.second;
+  const result = new Date(date);
+  result.setHours(parts[0], parts[1], 0, 0);
+  return result;
 }
-
-function timeToSeconds(value) {
-
-  const time = cleanTime(value).split(":");
-
-  return Number(time[0]) * 3600 +
-    Number(time[1]) * 60;
-}
-
-// العد التنازلي
 
 function updateCountdown() {
+  if (!todayTimings) return;
 
-  if (!todayTimings || !tomorrowTimings) return;
-
-  const now = getCurrentSeconds();
-
-  const prayers = [
-    ["Fajr", todayTimings.Fajr],
-    ["Dhuhr", todayTimings.Dhuhr],
-    ["Asr", todayTimings.Asr],
-    ["Maghrib", todayTimings.Maghrib],
-    ["Isha", todayTimings.Isha]
-  ];
+  const now = new Date();
+  const keys = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
 
   let next = null;
 
-  for (const prayer of prayers) {
+  for (const key of keys) {
+    const time = getPrayerDate(now, todayTimings[key]);
 
-    const seconds = timeToSeconds(prayer[1]);
-
-    if (seconds > now) {
-
-      next = {
-        name: prayerNames[prayer[0]],
-        seconds: seconds
-      };
-
+    if (time && time > now) {
+      next = { key, time };
       break;
     }
   }
 
+  if (!next && tomorrowTimings) {
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const time = getPrayerDate(tomorrow, tomorrowTimings.Fajr);
+
+    if (time) next = { key: "Fajr", time };
+  }
+
   if (!next) {
-
-    next = {
-      name: "الفجر",
-      seconds: timeToSeconds(tomorrowTimings.Fajr)
-    };
-
+    $("next-prayer").textContent = "الصلاة القادمة: تعذر حسابها";
+    $("countdown").textContent = "--:--:--";
+    return;
   }
 
-  let remaining = next.seconds - now;
+  $("next-prayer").textContent =
+    "الصلاة القادمة: " + prayerNames[next.key];
 
-  if (remaining < 0) {
-    remaining += 86400;
-  }
+  const seconds = Math.max(0, Math.floor((next.time - now) / 1000));
 
-  const hours = Math.floor(remaining / 3600);
-  const minutes = Math.floor((remaining % 3600) / 60);
-  const seconds = remaining % 60;
+  const hours = String(Math.floor(seconds / 3600)).padStart(2, "0");
+  const minutes = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+  const remaining = String(seconds % 60).padStart(2, "0");
 
-  document.getElementById("next-prayer").textContent =
-    "الصلاة القادمة: " + next.name;
-
-  document.getElementById("countdown").textContent =
-    String(hours).padStart(2, "0") + ":" +
-    String(minutes).padStart(2, "0") + ":" +
-    String(seconds).padStart(2, "0");
-
+  $("countdown").textContent =
+    hours + ":" + minutes + ":" + remaining;
 }
 
-// تشغيل الموقع
+function calculateQibla(lat, lon) {
+  const kaabaLat = 21.4225 * Math.PI / 180;
+  const kaabaLon = 39.8262 * Math.PI / 180;
+
+  const userLat = lat * Math.PI / 180;
+  const userLon = lon * Math.PI / 180;
+
+  const deltaLon = kaabaLon - userLon;
+
+  const y = Math.sin(deltaLon);
+  const x = Math.cos(userLat) * Math.tan(kaabaLat) -
+    Math.sin(userLat) * Math.cos(deltaLon);
+
+  const angle = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+
+  $("qibla-direction").textContent = angle.toFixed(1) + "°";
+  $("qibla-status").textContent =
+    "اتجاه القبلة " + angle.toFixed(1) +
+    " درجة من الشمال باتجاه عقارب الساعة.";
+}
 
 function startApp() {
+  let saved = null;
 
   try {
-
-    const saved = localStorage.getItem("noreth_location");
-
-    if (saved) {
-
-      const location = JSON.parse(saved);
-
-      if (
-        location &&
-        Number.isFinite(location.lat) &&
-        Number.isFinite(location.lon)
-      ) {
-
-        currentLocation = location;
-
-        selectedLocation.textContent =
-          "الموقع المحدد: " + location.name;
-
-        locationStatus.textContent =
-          "تم تحميل موقعك المحفوظ.";
-
-        loadPrayerTimes();
-
-        return;
-      }
-    }
-
+    saved = JSON.parse(localStorage.getItem("noreth_location"));
   } catch (error) {
     console.warn("تعذر قراءة الموقع المحفوظ", error);
   }
 
-  detectLocation();
-
+  if (saved && Number.isFinite(saved.lat) &&
+      Number.isFinite(saved.lon) &&
+      saved.lat >= -90 && saved.lat <= 90 &&
+      saved.lon >= -180 && saved.lon <= 180) {
+    saveLocation(saved);
+  } else {
+    detectLocation();
+  }
 }
 
 startApp();
-
 </script>
 
 </body>
