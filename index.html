@@ -542,27 +542,154 @@ searchInput.addEventListener("input", function() {
 
 });
 
+
 async function searchPlaces(query) {
 
   if (searchController) {
     searchController.abort();
   }
 
-  searchController = new AbortController();
+  const controller = new AbortController();
+  searchController = controller;
 
-  const controller = searchController;
-
-  searchResults.textContent = "جارٍ البحث عن الأماكن...";
+  searchResults.textContent = "جارٍ البحث...";
 
   try {
 
-    const params = new URLSearchParams();
+    // نستخدم عنوان البحث السابق الذي كان يعمل
+    const url =
+      "https://photon.komoot.io/api/?" +
+      "q=" + encodeURIComponent(query) +
+      "&limit=20&lang=ar";
 
-    params.set("q", query);
-    params.set("countrycode", "IQ");
-    params.set("limit", "30");
-    params.set("lang", "ar");
+    const response = await fetch(url, {
+      signal: controller.signal
+    });
 
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (controller !== searchController) return;
+
+    function normalize(value) {
+      return String(value || "")
+        .normalize("NFKC")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .trim()
+        .toLowerCase();
+    }
+
+    const q = normalize(query);
+
+    // الاقتصار على المواقع الجغرافية والإدارية
+    const allowedTypes = [
+      "city",
+      "locality",
+      "district",
+      "county",
+      "state"
+    ];
+
+    const results = (data.features || [])
+      .filter(function(feature) {
+
+        const p = feature.properties || {};
+
+        return (
+          String(p.countrycode || "").toUpperCase() === "IQ" &&
+          allowedTypes.includes(p.type) &&
+          Array.isArray(feature.geometry?.coordinates)
+        );
+
+      })
+      .sort(function(a, b) {
+
+        const pA = a.properties;
+        const pB = b.properties;
+
+        const nameA = normalize(pA.name);
+        const nameB = normalize(pB.name);
+
+        const exactA = nameA === q ? 0 : 1;
+        const exactB = nameB === q ? 0 : 1;
+
+        if (exactA !== exactB) {
+          return exactA - exactB;
+        }
+
+        const startsA = nameA.startsWith(q) ? 0 : 1;
+        const startsB = nameB.startsWith(q) ? 0 : 1;
+
+        if (startsA !== startsB) {
+          return startsA - startsB;
+        }
+
+        return 0;
+      });
+
+    searchResults.innerHTML = "";
+
+    if (!results.length) {
+      searchResults.textContent =
+        "لم نعثر على مدينة أو منطقة إدارية بهذا الاسم.";
+      return;
+    }
+
+    results.forEach(function(feature) {
+
+      const p = feature.properties;
+      const coordinates = feature.geometry.coordinates;
+
+      const name = p.name || "مكان غير معروف";
+
+      const details = [
+        name,
+        p.district,
+        p.county,
+        p.state
+      ].filter(Boolean);
+
+      const label = [...new Set(details)].join(" — ");
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.textContent = "📍 " + label;
+
+      button.addEventListener("click", function() {
+
+        searchResults.innerHTML = "";
+        searchInput.value = "";
+
+        saveLocation({
+          name: label,
+          lon: coordinates[0],
+          lat: coordinates[1]
+        });
+
+      });
+
+      searchResults.appendChild(button);
+
+    });
+
+  } catch (error) {
+
+    if (error.name === "AbortError") return;
+
+    searchResults.textContent =
+      "تعذر الاتصال. رمز الخطأ: " + error.message;
+
+    console.error("NORETH:", error);
+
+  }
+                    }
+  
     // نطلب الأماكن الإدارية والجغرافية فقط
     // ولا نطلب المحلات أو المولات أو المباني التجارية
 
